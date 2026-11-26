@@ -11,40 +11,12 @@ from database import execute_query, check_connection
 logger = logging.getLogger(__name__)
 
 # Sample/fallback users for development prior to live Supabase connection
-_SAMPLE_USERS = {
-    "mariem@codeverse.dev": {
-        "id": "mariem",
-        "username": "mariem",
-        "email": "mariem@codeverse.dev",
-        "password_hash": generate_password_hash("student123"),
-        "role": "student",
-        "name": "مريم محمد",
-        "initials": "م.م",
-        "student_code": "#ST-2024-001",
-        "track": "هندسة برمجيات الأنظمة",
-        "title": "طالبة مسار هندسة البرمجيات",
-    },
-    "admin@codeverse.edu": {
-        "id": "a0000000-0000-0000-0000-000000000001",
-        "username": "admin",
-        "email": "admin@codeverse.edu",
-        "password_hash": generate_password_hash("admin123"),
-        "role": "admin",
-        "name": "أستاذ د. طارق الحارثي",
-        "initials": "ط.ح",
-        "student_code": "STAFF-001",
-        "track": "إدارة الأكاديمية",
-        "title": "مشرف المنصة الأكاديمية",
-    },
-}
+# Hardcoded sample credentials removed for security (public repo).
+# The in-memory store stays so student_service can populate it in local dev
+# when no database is connected; it starts empty, so no built-in logins exist.
+_SAMPLE_USERS = {}
 
-_USERNAME_TO_EMAIL = {
-    "mariem": "mariem@codeverse.dev",
-    "student": "mariem@codeverse.dev",
-    "student@codeverse.edu": "mariem@codeverse.dev",
-    "admin": "admin@codeverse.edu",
-    "tareq": "admin@codeverse.edu",
-}
+_USERNAME_TO_EMAIL = {}
 
 
 def is_db_active():
@@ -284,4 +256,3 @@ def update_user_credentials(user_id: str, username: str = None, password: str = 
 def update_user_name(user_id: str, full_name: str):
     """Update only the authenticated user's display name."""
     return update_user_credentials(user_id, full_name=full_name)
-
