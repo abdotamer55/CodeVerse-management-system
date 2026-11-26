@@ -36,36 +36,6 @@ def create_app(config_name=None):
         except OSError:
             pass  # Read-only filesystem on Vercel — uploads go to cloud storage
 
-    # ── Temporary Diagnostic Route (remove after debugging) ──────────────────
-    @app.route("/debug-info")
-    def debug_info():
-        from database import get_database_url, check_connection
-        db_url = get_database_url()
-        db_ok, db_host, db_tables, db_err = False, "N/A", [], "not checked"
-        try:
-            db_ok, db_host, db_tables, db_err = check_connection(force=True)
-        except Exception as e:
-            db_err = str(e)
-
-        from services import storage_service
-        return jsonify({
-            "python_version": sys.version,
-            "flask_env": os.environ.get("FLASK_ENV"),
-            "database_url_set": bool(db_url),
-            "database_url_prefix": (db_url[:40] + "...") if db_url else None,
-            "db_connected": db_ok,
-            "db_host": db_host,
-            "db_tables": db_tables,
-            "db_error": db_err,
-            "import_error": _import_error,
-            "secret_key_set": bool(os.environ.get("SECRET_KEY")),
-            "supabase_url_set": bool(os.environ.get("SUPABASE_URL")),
-            "supabase_service_role_key_set": bool(os.environ.get("SUPABASE_SERVICE_ROLE_KEY")),
-            "supabase_storage_bucket": os.environ.get("SUPABASE_STORAGE_BUCKET", "codeverse-files"),
-            "supabase_storage_configured": storage_service.is_configured(),
-            "is_vercel": bool(os.environ.get("VERCEL")),
-        })
-    # ─────────────────────────────────────────────────────────────────────────
 
     if _import_error:
         # If blueprints failed to import, return minimal app with error info
